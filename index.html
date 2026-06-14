@@ -1,28 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Finder</title>
-    <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Finder</title>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
-      <header>
-    <h1>🍽 Recipe Finder</h1>
 
-    <input id="ingredients" placeholder="Enter ingredients..." />
-    <button id="searchBtn">Search</button>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-content">
+      <h1>🍽 Recipe Finder</h1>
+      <p>Find recipes from ingredients you already have</p>
+
+      <div class="search-box">
+        <input id="ingredients" placeholder="chicken, rice, eggs..." />
+        <button id="searchBtn">Search</button>
+      </div>
+    </div>
   </header>
 
-  <section id="filters">
+  <!-- FILTERS -->
+  <section id="filters" class="filters">
     <button>Breakfast</button>
     <button>Lunch</button>
     <button>Dinner</button>
     <button>Vegetarian</button>
   </section>
 
-  <main id="results"></main>
+  <!-- RESULTS -->
+  <main id="results" class="results"></main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 Recipe Finder App | Built with Spoonacular and Nutritionix API | Made with Love by Daniel Gonzalez ❤</p>
+  </footer>
 
   <script type="module" src="js/app.js"></script>
+
 </body>
 </html>
