@@ -1,6 +1,4 @@
-/* =========================================================
-   🌐 GLOBAL STYLES
-========================================================= */
+/*  GLOBAL  */
 
 * {
   margin: 0;
@@ -12,41 +10,269 @@ body {
   font-family: Arial, sans-serif;
   background: #f4f6f8;
   color: #333;
-  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* =========================================================
-   🧠 HEADER
-========================================================= */
+/*  MAIN LAYOUT  */
+
+main {
+  flex: 1;
+}
+
+/*  RESULTS GRID  */
+
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+
+  align-items: stretch;
+}
+
+/*  CARD SYSTEM (UNIFORM MAIN + FAVORITES FIXED)  */
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 360px;
+  height: 100%;
+
+  transition: 0.25s ease;
+
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInCard 0.4s ease forwards;
+}
+
+@keyframes fadeInCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/*  CARD IMAGE  */
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/*  CARD TITLE  */
+
+.card h3 {
+  font-size: 16px;
+  padding: 10px 10px 5px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+}
+
+/*  CARD TEXT  */
+
+.card p {
+  padding: 0 10px 8px;
+  font-size: 13px;
+  color: #666;
+  min-height: 20px;
+}
+
+/*  BUTTONS  */
+
+.card button {
+  width: calc(100% - 20px);
+  margin: 5px 10px 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card button:hover {
+  background: #2e7d32;
+}
+
+.card button:active {
+  transform: scale(0.97);
+}
+
+/*  FAVORITE BUTTON  */
+
+.card .fav-btn {
+  background: #ff4d6d;
+}
+
+.card .fav-btn:hover {
+  background: #e63950;
+}
+
+/*  EMPTY STATE  */
+
+.empty-grid-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+/*  MODAL (FIX Z-INDEX REAL)  */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: 0.25s ease;
+
+  z-index: 9999;
+}
+
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/*  MODAL CONTENT  */
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  width: 420px;
+  max-width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  position: relative;
+  z-index: 10000;
+}
+
+/*  CLOSE BUTTON  */
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 22px;
+  cursor: pointer;
+  color: white;
+  background: #ff4d6d;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close:hover {
+  background: #e63950;
+}
+
+/*  FAVORITE BUTTON MODAL  */
+
+.fav-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d6d;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.fav-btn:hover {
+  background: #e63950;
+}
+
+/*  FOCUS MODE (CARDS FADE WHEN MODAL OPEN)  */
+
+body.modal-open #results .card {
+  opacity: 0.2;
+  filter: blur(1px);
+  transform: scale(0.98);
+  transition: 0.2s ease;
+}
+
+/*  HEADER  */
 
 .header {
   background: linear-gradient(135deg, #4CAF50, #2e7d32);
   color: white;
   padding: 40px 20px;
-  text-align: center;
 }
 
-.header h1 {
-  font-size: 32px;
-  margin-bottom: 10px;
-}
-
-.header p {
-  opacity: 0.9;
-  margin-bottom: 20px;
-}
-
-/* Search box inside header */
-.search-box {
+.header-content {
   display: flex;
-  justify-content: center;
-  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
-.search-box input {
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.logo-container h1 {
+  font-size: 24px;
+}
+
+.logo-container p {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/*  SEARCH  */
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.search-box input,
+.search-box select {
   padding: 12px;
-  width: 280px;
   border: none;
   border-radius: 10px;
   outline: none;
@@ -67,93 +293,65 @@ body {
   transform: scale(1.05);
 }
 
-/* =========================================================
-   🍽 FILTERS SECTION
-========================================================= */
+/*  EMPTY STATE  */
 
-.filters {
+.empty-state {
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  color: #444;
+}
+
+/*  ANIMATIONS  */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.8s forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.3s;
+}
+
+.delay-2 {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*  FAVORITES BAR  */
+
+.favorites-bar {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  padding: 15px;
-  background: #f1f1f1;
-  flex-wrap: wrap;
+  margin: 10px 0;
 }
 
-.filters button {
-  border: none;
+.favorites-bar button {
   padding: 10px 15px;
-  border-radius: 20px;
-  cursor: pointer;
-  background: white;
-  transition: 0.2s;
-}
-
-.filters button:hover {
-  background: #4CAF50;
-  color: white;
-}
-
-/* =========================================================
-   🍲 RESULTS GRID
-========================================================= */
-
-#results {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  padding: 20px;
-}
-
-/* Recipe Card */
-.card {
-  background: white;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-}
-
-.card img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-}
-
-.card h3 {
-  font-size: 16px;
-  padding: 10px;
-}
-
-.card p {
-  padding: 0 10px 10px;
-  font-size: 13px;
-  color: #666;
-}
-
-.card button {
-  width: calc(100% - 20px);
-  margin: 10px;
-  padding: 10px;
   border: none;
-  border-radius: 10px;
-  background: #4CAF50;
+  border-radius: 20px;
+  background: #ff4d6d;
   color: white;
   cursor: pointer;
   transition: 0.2s;
 }
 
-.card button:hover {
-  background: #2e7d32;
+.favorites-bar button:hover {
+  transform: scale(1.05);
 }
 
-/* =========================================================
-   📌 FOOTER
-========================================================= */
+/*  FOOTER  */
 
 .footer {
   text-align: center;
@@ -164,17 +362,26 @@ body {
   font-size: 14px;
 }
 
-/* =========================================================
-   📱 RESPONSIVE DESIGN (MOBILE FIRST ADJUSTMENTS)
-========================================================= */
+/*  RESPONSIVE  */
 
 @media (max-width: 768px) {
 
-  .header h1 {
-    font-size: 26px;
+  .header-content {
+    flex-direction: column;
+    text-align: center;
   }
 
-  .search-box input {
+  .logo-container {
+    justify-content: center;
+  }
+
+  .search-box {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .search-box input,
+  .search-box select {
     width: 100%;
   }
 
@@ -185,16 +392,24 @@ body {
   .card img {
     height: 140px;
   }
+
+  .modal-content {
+    width: 90%;
+  }
 }
 
 @media (max-width: 480px) {
 
-  .filters {
-    gap: 5px;
+  .logo {
+    width: 45px;
+    height: 45px;
   }
 
-  .filters button {
-    padding: 8px 12px;
+  .logo-container h1 {
+    font-size: 20px;
+  }
+
+  .logo-container p {
     font-size: 12px;
   }
 
@@ -204,5 +419,9 @@ body {
 
   .card p {
     font-size: 12px;
+  }
+
+  .search-box button {
+    width: 100%;
   }
 }

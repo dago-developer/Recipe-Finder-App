@@ -8,30 +8,71 @@
 </head>
 
 <body>
+  
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
 
+    <h2 id="modalTitle"></h2>
+    <img id="modalImage" />
+
+    <p id="caloriesContainer"><strong>Calories:</strong><span id="modalCalories"></span></p>
+
+    <h3>Ingredients</h3>
+    <ul id="modalIngredients"></ul>
+  </div>
+</div>
   <!-- HEADER -->
-  <header class="header">
-    <div class="header-content">
-      <h1>🍽 Recipe Finder</h1>
-      <p>Find recipes from ingredients you already have</p>
 
-      <div class="search-box">
-        <input id="ingredients" placeholder="chicken, rice, eggs..." />
-        <button id="searchBtn">Search</button>
+  <header class="header">
+  <div class="header-content">
+
+    <!-- LOGO + TITLE -->
+    <div class="logo-container">
+      <img src="./assets/images/recipes.png" alt="Recipe Finder Logo" class="logo" />
+      <div>
+        <h1>Recipe Finder</h1>
+        <p>Find recipes from ingredients you already have</p>
       </div>
     </div>
-  </header>
 
-  <!-- FILTERS -->
-  <section id="filters" class="filters">
-    <button>Breakfast</button>
-    <button>Lunch</button>
-    <button>Dinner</button>
-    <button>Vegetarian</button>
-  </section>
+    <!-- SEARCH -->
+    <div class="search-box">
+      <input id="ingredients" placeholder="chicken, rice, eggs..." />
+        <select id="searchType">
+        <option value="ingredients">Ingredients</option>
+        <option value="recipes">Recipes</option>
+        </select>
+      <button id="searchBtn">Search</button>
+    </div>
 
+  </div>
+</header>
+
+  <!-- FAVORITE BAR -->
+<div class="favorites-bar">
+  <button id="showFavsBtn">❤️ My Favorites</button>
+</div>
   <!-- RESULTS -->
-  <main id="results" class="results"></main>
+  <main id="results" class="results">
+
+    <div id="emptyState" class="empty-state">
+  <h2 class="fade-in">
+    🍽 Welcome to Recipe Finder
+  </h2>
+
+  <p class="fade-in delay-1">
+    This app helps you discover delicious meal ideas based on ingredients you already have
+    or recipes you have in mind.
+  </p>
+
+  <p class="fade-in delay-2">
+    Start by typing something like <strong>chicken</strong>, <strong>rice</strong> or <strong>pasta</strong>.
+  </p>
+</div>
+
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
