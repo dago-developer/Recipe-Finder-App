@@ -1,58 +1,143 @@
 import { fetchRecipes as fetchSpoonacular } from "./api/spoonacular.js";
 import { fetchRecipes as fetchEdamam } from "./api/edamam.js";
-import { renderRecipes, closeModal, showFavorites } from "./modules/ui.js";
+
+import {
+  renderRecipes,
+  closeModal,
+  showFavorites
+} from "./modules/ui.js";
 
 // ELEMENTS
-const button = document.getElementById("searchBtn");
-const input = document.getElementById("ingredients");
-const type = document.getElementById("searchType");
-const modal = document.getElementById("modal");
 
-// SEARCH FUNCTION
+const button =
+  document.getElementById("searchBtn");
+
+const input =
+  document.getElementById("ingredients");
+
+const type =
+  document.getElementById("searchType");
+
+const modal =
+  document.getElementById("modal");
+
+// SEARCH
+
 async function searchRecipes() {
-  const value = input.value.trim();
-  const searchType = type.value;
 
-  if (!value) return alert("Please enter something");
+  const value =
+    input.value.trim();
+
+  const searchType =
+    type.value;
+
+  if (!value) {
+    alert("Please enter something");
+    return;
+  }
 
   let recipes = [];
 
-  if (searchType === "ingredients") {
-    recipes = await fetchSpoonacular(value);
-  }
+  try {
 
-  if (searchType === "recipes") {
-    recipes = await fetchEdamam(value);
-  }
+    if (
+      searchType === "ingredients"
+    ) {
+      recipes =
+        await fetchSpoonacular(value);
+    }
 
-  renderRecipes(recipes, searchType);
+    if (
+      searchType === "recipes"
+    ) {
+      recipes =
+        await fetchEdamam(value);
+    }
+
+    renderRecipes(
+      recipes,
+      searchType
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert(
+      "Unable to load recipes right now."
+    );
+  }
 }
 
-// CLICK SEARCH
-button.addEventListener("click", searchRecipes);
+// SEARCH BUTTON
+
+button.addEventListener(
+  "click",
+  searchRecipes
+);
 
 // ENTER SEARCH
-input.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") searchRecipes();
-});
+
+input.addEventListener(
+  "keydown",
+  e => {
+
+    if (e.key === "Enter") {
+
+      e.preventDefault();
+
+      searchRecipes();
+    }
+  }
+);
 
 // SHOW FAVORITES
-document.getElementById("showFavsBtn").addEventListener("click", showFavorites);
 
-// CLOSE MODAL BUTTON
-document.getElementById("closeModal").addEventListener("click", closeModal);
+document
+  .getElementById("showFavsBtn")
+  .addEventListener(
+    "click",
+    showFavorites
+  );
 
-// CLICK OUTSIDE MODAL
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) closeModal();
-});
+// CLOSE BUTTON
 
-// ESC CLOSE MODAL
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
-});
+document
+  .getElementById("closeModal")
+  .addEventListener(
+    "click",
+    closeModal
+  );
 
-// CLEAR INPUT UX (double click)
-input.addEventListener("dblclick", () => {
-  input.value = "";
-});
+// CLICK OUTSIDE
+
+modal.addEventListener(
+  "click",
+  e => {
+
+    if (e.target === modal) {
+      closeModal();
+    }
+  }
+);
+
+// ESC KEY
+
+document.addEventListener(
+  "keydown",
+  e => {
+
+    if (e.key === "Escape") {
+      closeModal();
+    }
+  }
+);
+
+// DOUBLE CLICK INPUT
+
+input.addEventListener(
+  "dblclick",
+  () => {
+    input.value = "";
+  }
+);
